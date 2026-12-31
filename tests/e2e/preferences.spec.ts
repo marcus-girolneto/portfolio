@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-test("custom menus support flags, keyboard selection, dismissal and both themes", async ({
+test("custom menus support flags, keyboard selection, dismissal and focus return", async ({
   page,
 }, testInfo) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -50,36 +50,15 @@ test("custom menus support flags, keyboard selection, dismissal and both themes"
   await expect(language).toBeFocused();
   await expect(page.getByRole("menu")).toHaveCount(0);
   await language.click();
-  await page.locator(".hero-topline").click({ position: { x: 0, y: 0 } });
+  await page.locator("h1").click();
   await expect(page.getByRole("menu")).toHaveCount(0);
-  const theme = page.getByRole("button", {
-    name: "Tema de cores",
-    exact: true,
-  });
-  await theme.click();
-  await expect(page.getByRole("menuitemradio")).toHaveCount(3);
-  await page
-    .getByRole("menuitemradio", { name: "Escuro", exact: true })
-    .click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await expect(theme).toBeFocused();
-  await theme.click();
-  await page.screenshot({
-    path: `test-results/${testInfo.project.name}-theme-menu.png`,
-    animations: "disabled",
-  });
-  const darkAxe = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
-    .analyze();
-  expect(darkAxe.violations.map((v) => v.id)).toEqual([]);
-  await page.keyboard.press("Home");
-  await page.keyboard.press("Enter");
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await theme.click();
+  await language.click();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("menu")).toHaveCount(0);
   await expect(
-    page.getByRole("link", { name: /Vamos conversar/ }),
+    testInfo.project.name === "mobile"
+      ? page.getByRole("button", { name: "Abrir navegação" })
+      : page.getByRole("link", { name: "Contato", exact: true }),
   ).toBeFocused();
   await page.setViewportSize({ width: 320, height: 740 });
   await language.click();

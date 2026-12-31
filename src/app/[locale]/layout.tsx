@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
-import { PageInteractions } from "@/components/interactions";
 import { site } from "@/lib/site";
 import "../globals.css";
 import { notFound } from "next/navigation";
@@ -15,26 +14,19 @@ import {
   translate,
 } from "@/lib/i18n";
 import { LanguageProvider } from "@/components/language-provider";
-import { themeInitialization } from "@/lib/theme";
-const geist = Geist({
-  subsets: ["latin"],
-  variable: "--font-geist",
-  display: "swap",
-});
-const mono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
+const inter = Inter({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-inter",
   display: "swap",
 });
 const baseMetadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default:
-      "Marcus Vinicius Girolneto Sousa — Senior / Lead Software Engineer",
+    default: "Marcus Vinicius Girolneto Sousa — Senior Software Engineer",
     template: "%s — Marcus Girolneto",
   },
   description:
-    "Marcus Vinicius Girolneto Sousa. Senior / Lead Software Engineer with 9+ years building distributed systems, AI security infrastructure and reliable backend services.",
+    "Marcus Vinicius Girolneto Sousa. Senior software engineer with 9+ years building software for clinics, restaurants, banks, blockchains and AI.",
   keywords: [
     "Marcus Girolneto",
     "Marcus Vinicius Girolneto Sousa",
@@ -50,9 +42,9 @@ const baseMetadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: site.name,
-    title: "Engineering Complex Systems. Building What Matters.",
+    title: "Marcus Vinicius Girolneto Sousa — Senior Software Engineer",
     description:
-      "Distributed systems, AI infrastructure and backend engineering. Explore the work of Marcus Girolneto.",
+      "Nine years building software for clinics, restaurants, banks, blockchains and AI.",
     images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
   },
   twitter: {
@@ -62,8 +54,8 @@ const baseMetadata: Metadata = {
   },
 };
 export const viewport: Viewport = {
-  themeColor: "#080a0e",
-  colorScheme: "light dark",
+  themeColor: "#08090a",
+  colorScheme: "dark",
 };
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -106,14 +98,7 @@ export default async function RootLayout({
   if (!isLocale(locale)) notFound();
   const language = await getLanguage(locale);
   return (
-    <html
-      lang={locale}
-      className={`${geist.variable} ${mono.variable}`}
-      suppressHydrationWarning
-    >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitialization }} />
-      </head>
+    <html lang={locale} className={inter.variable} suppressHydrationWarning>
       <body>
         <LanguageProvider language={language}>
           <a href="#main" className="skip-link">
@@ -122,7 +107,6 @@ export default async function RootLayout({
           <Navigation />
           {children}
           <Footer language={language} />
-          <PageInteractions />
         </LanguageProvider>
       </body>
     </html>

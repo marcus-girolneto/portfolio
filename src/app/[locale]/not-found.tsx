@@ -6,11 +6,13 @@ export default function NotFound() {
   const language = useLanguage();
   return localizeTree(
     <main id="main" className="shell error-page">
-      <p className="section-kicker">404 / ROUTE NOT FOUND</p>
-      <h1>This path ends here.</h1>
-      <p>There’s more engineering to explore.</p>
+      <h1>Page not found</h1>
+      <p>
+        The address may have changed. Everything is reachable from the home
+        page.
+      </p>
       <Link className="button button-primary" href="/">
-        Back to the portfolio
+        Go to the home page
       </Link>
     </main>,
     language,

@@ -6,9 +6,8 @@ export function Footer({ language }: { language: Language }) {
   return localizeTree(
     <footer className="footer shell">
       <Link className="footer-name" href="/">
-        Marcus Girolneto<span>.</span>
+        Marcus Girolneto
       </Link>
-      <p>Thoughtfully engineered. Built with purpose.</p>
       <div>
         <a href={site.github}>
           GitHub <ArrowUpRight size={12} />
