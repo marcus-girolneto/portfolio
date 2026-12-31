@@ -1,5 +1,4 @@
 import { test, expect, type Page } from "@playwright/test";
-import AxeBuilder from "@axe-core/playwright";
 async function choosePreference(page: Page, label: string, option: string) {
   await page.getByRole("button", { name: label, exact: true }).click();
   await page.getByRole("menuitemradio", { name: option, exact: true }).click();
@@ -9,12 +8,12 @@ test("six server-rendered languages, corrected identity and a real portrait", as
   request,
 }) => {
   const headings = {
-    en: "Engineering",
-    pt: "Engenharia",
-    es: "Ingeniería",
-    de: "Komplexe",
-    fr: "Concevoir",
-    zh: "构建",
+    en: "I’ve built software",
+    pt: "Já criei software",
+    es: "He creado software",
+    de: "Ich habe Software",
+    fr: "J’ai créé",
+    zh: "我曾",
   };
   for (const [locale, heading] of Object.entries(headings)) {
     const response = await page.goto(`/${locale}`);
@@ -23,7 +22,7 @@ test("six server-rendered languages, corrected identity and a real portrait", as
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
       heading,
     );
-    await expect(page.locator(".hero-full-name")).toHaveText(
+    await expect(page.locator(".portrait strong")).toHaveText(
       "Marcus Vinicius Girolneto Sousa",
     );
     const image = page.getByAltText("Marcus Vinicius Girolneto Sousa");
@@ -69,37 +68,4 @@ test("language switch preserves the case-study destination and changes html lang
   await expect(page.locator("html")).toHaveAttribute("lang", "de");
   await page.goto("/");
   await expect(page).toHaveURL(/\/de$/);
-});
-test("light and dark preferences persist, support system changes, and remain accessible", async ({
-  page,
-}, testInfo) => {
-  await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
-  await page.goto("/en");
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await choosePreference(page, "Color theme", "Light");
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await page.screenshot({
-    path: `test-results/${testInfo.project.name}-light.png`,
-    fullPage: true,
-    animations: "disabled",
-  });
-  const axe = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
-    .analyze();
-  expect(
-    axe.violations.map((v) => ({
-      id: v.id,
-      nodes: v.nodes.map((n) => ({ html: n.html, summary: n.failureSummary })),
-    })),
-  ).toEqual([]);
-  await choosePreference(page, "Color theme", "Dark");
-  await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await choosePreference(page, "Color theme", "System");
-  await page.emulateMedia({ colorScheme: "light" });
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await page.emulateMedia({ colorScheme: "dark" });
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });

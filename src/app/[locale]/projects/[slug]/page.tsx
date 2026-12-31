@@ -20,12 +20,18 @@ import {
   GitBranch as Github,
   Star,
 } from "lucide-react";
-import { projects } from "@/content/projects";
-import { ProjectVisual } from "@/components/project-visual";
+import { projects, type Project } from "@/content/projects";
 import { EngineeringLab } from "@/components/lab";
 import { LedgerDemo, MerkleDemo } from "@/components/project-demos";
 import { getRepositories } from "@/lib/github";
 import { site } from "@/lib/site";
+const demos: Partial<Record<Project["type"], React.ReactNode>> = {
+  gate: <EngineeringLab model="security" />,
+  protocol: <EngineeringLab model="consensus" />,
+  hookrelay: <EngineeringLab model="webhook" />,
+  witness: <MerkleDemo />,
+  ledger: <LedgerDemo />,
+};
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
@@ -77,6 +83,7 @@ export default async function ProjectPage({
   const github = await getRepositories();
   const repo = github.repositories.find((r) => project.repo === r.html_url);
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
+  const demo = demos[project.type];
   return localizeTree(
     <main id="main" className="case-main shell">
       <script
@@ -97,11 +104,7 @@ export default async function ProjectPage({
         <ArrowLeft size={14} /> Selected work
       </Link>
       <div className="case-heading">
-        <p className="section-kicker">{project.category}</p>
-        <h1>
-          {project.name}
-          <span className="blue-dot">.</span>
-        </h1>
+        <h1>{project.name}</h1>
         <p className="case-tagline">{project.title}</p>
         <p className="case-intro">{project.description}</p>
         <div className="case-scope">{project.scope}</div>
@@ -111,28 +114,22 @@ export default async function ProjectPage({
           ))}
         </div>
       </div>
-      <div className="case-preview">
-        <ProjectVisual type={project.type} language={language} />
-      </div>
       <div className="case-architecture">
-        <div className="section-kicker">CONCEPTUAL ARCHITECTURE</div>
+        <h2>How it works</h2>
         <ol>
-          {project.architecture.map((step, i) => (
-            <li key={step}>
-              <span>{String(i + 1).padStart(2, "0")}</span>
-              <strong>{step}</strong>
-              {i < project.architecture.length - 1 && <ArrowRight size={14} />}
-            </li>
+          {project.architecture.map((step) => (
+            <li key={step}>{step}</li>
           ))}
         </ol>
       </div>
       <div className="case-layout">
         <aside className="case-sidebar">
-          <span className="mono">ENGINEERING NOTES</span>
-          <a href={project.source}>
-            {project.sourceLabel}
-            <ArrowUpRight size={13} />
-          </a>
+          {project.source && (
+            <a href={project.source}>
+              {project.sourceLabel}
+              <ArrowUpRight size={13} />
+            </a>
+          )}
           {project.repo && (
             <a href={project.repo}>
               <Github size={14} /> Explore source <ArrowUpRight size={13} />
@@ -176,23 +173,15 @@ export default async function ProjectPage({
           <MDXRemote source={content} />
         </article>
       </div>
-      {["hookrelay", "witness", "ledger"].includes(project.type) && (
+      {demo && (
         <section className="case-interactive">
-          <h2>
-            Make the model tangible<span className="blue-dot">.</span>
-          </h2>
-          {project.type === "hookrelay" ? (
-            <EngineeringLab initialTab="webhook" compact />
-          ) : project.type === "witness" ? (
-            <MerkleDemo />
-          ) : (
-            <LedgerDemo />
-          )}
+          <h2>Try the model</h2>
+          {demo}
         </section>
       )}
       <div className="case-next">
         <div>
-          <span className="section-kicker">CONTINUE EXPLORING</span>
+          <span>Next project</span>
           <Link href={`/projects/${next.slug}`}>
             {next.name}
             <ArrowUpRight size={28} />

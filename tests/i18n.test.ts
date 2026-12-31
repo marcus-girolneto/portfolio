@@ -3,6 +3,8 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { locales, localizedPath, translate } from "../src/lib/i18n";
 import { projects } from "../src/content/projects";
+import { experience, fields, skills } from "../src/content/profile";
+import { projectTypes } from "../src/lib/site";
 import pt from "../src/content/locales/pt.json";
 import es from "../src/content/locales/es.json";
 import de from "../src/content/locales/de.json";
@@ -17,6 +19,21 @@ describe("localization coverage", () => {
       expect(
         Object.values(catalog).every((value) => value.trim().length > 0),
       ).toBe(true);
+  });
+  it("translates every home page content string", () => {
+    const strings = [
+      ...experience.flatMap((job) => [
+        job.role,
+        job.date,
+        job.intro,
+        ...job.details,
+      ]),
+      ...fields.flatMap((field) => [field.name, field.description]),
+      ...skills.map((group) => group.name),
+      ...projects.flatMap((p) => [p.description, p.scope]),
+      ...projectTypes,
+    ].filter(Boolean);
+    expect(strings.filter((text) => !(text in pt))).toEqual([]);
   });
   it("has a case study for every project in every locale", () => {
     for (const locale of locales)
@@ -45,9 +62,16 @@ describe("localization coverage", () => {
   });
   it("interpolates translated dynamic status without losing values", () => {
     expect(
-      translate({ locale: "pt", messages: pt }, "Read {name} case study", {
-        name: "Ledger",
-      }),
+      translate(
+        {
+          locale: "pt",
+          messages: {
+            "Read {name} case study": "Ler estudo de caso de {name}",
+          },
+        },
+        "Read {name} case study",
+        { name: "Ledger" },
+      ),
     ).toBe("Ler estudo de caso de Ledger");
   });
 });

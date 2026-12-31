@@ -1,9 +1,28 @@
+import type { FieldId } from "./career-graph";
 export const experience = [
+  {
+    company: "Lob",
+    role: "Senior Software Engineer",
+    date: "From Jan 2027",
+    intro: "",
+    details: [],
+    stack: "",
+  },
+  {
+    company: "Mission Pet Health",
+    role: "Senior Software Engineer",
+    date: "Dec 2026 — Present",
+    intro: "One consistent API over many veterinary practice systems.",
+    details: [
+      "Building the integration service that unifies data from on-premises and cloud practice systems.",
+      "Own the billing data domain, from pending charges to finalized and voided invoices.",
+    ],
+    stack: "",
+  },
   {
     company: "Constellation Network",
     role: "Specialist Software Engineer / Tech Lead",
     date: "Sep 2025 — Oct 2026",
-    period: "2025—26",
     intro: "From a blank page to an AI security gateway.",
     details: [
       "Designed and built Constellation Gate from zero, then led its engineering team.",
@@ -16,7 +35,6 @@ export const experience = [
     company: "Constellation Network",
     role: "Senior Full Stack Software Engineer",
     date: "May 2022 — Aug 2025",
-    period: "2022—25",
     intro: "Building across a distributed-ledger ecosystem.",
     details: [
       "Built applications, backend services and developer tooling across the ecosystem.",
@@ -29,7 +47,6 @@ export const experience = [
     company: "PagSeguro PagBank",
     role: "Senior Software Development Engineer",
     date: "Aug 2021 — Mar 2022",
-    period: "2021—22",
     intro: "Modernizing systems at a major Brazilian fintech.",
     details: [
       "Helped lead a monolith-to-microservices modernization.",
@@ -42,7 +59,6 @@ export const experience = [
     company: "Sistema Saipos",
     role: "Full Stack Developer",
     date: "May 2021 — Aug 2021",
-    period: "2021",
     intro: "Practical engineering for restaurant-management SaaS.",
     details: [
       "Delivered features, automated tests and production fixes.",
@@ -54,7 +70,6 @@ export const experience = [
     company: "ZG Soluções",
     role: "Software Developer",
     date: "Oct 2017 — May 2021",
-    period: "2017—21",
     intro: "The foundations: enterprise software and production ownership.",
     details: [
       "Delivered enterprise product features and customer-reported fixes in Java/Groovy and JavaScript.",
@@ -62,88 +77,83 @@ export const experience = [
     ],
     stack: "Java · Groovy · JavaScript · JUnit · Jest",
   },
+  {
+    company: "SIACON",
+    role: "Technical Support Analyst",
+    date: "Apr 2017 — Oct 2017",
+    intro: "Technical support, directly with customers.",
+    details: [
+      "Investigated software issues and deployed products for customers.",
+    ],
+    stack: "",
+  },
 ];
-export const expertise = [
+export const fields: {
+  id: FieldId;
+  name: string;
+  where: string;
+  description: string;
+}[] = [
   {
-    name: "Backend engineering",
-    number: "01",
+    id: "ai",
+    name: "Artificial intelligence",
+    where: "Constellation Gate, Rolecall, Akibo",
     description:
-      "APIs, event pipelines and services that stay correct under load.",
-    skills: [
-      "TypeScript",
-      "Node.js",
-      "Scala",
-      "Java",
-      "Kotlin",
-      "Python",
-      "Go",
-      "Fastify",
-      "REST APIs",
-    ],
-    connection: "Applied in Gate, Hookrelay and Ledger.",
+      "Built a security gateway for AI applications from zero, then led its team. Also built permission tests for AI agents and an assistant that handles money by chat.",
   },
   {
-    name: "Distributed systems",
-    number: "02",
+    id: "health",
+    name: "Healthcare",
+    where: "Mission Pet Health, ZG Soluções",
     description:
-      "Agreement, coordination and recovery across imperfect networks.",
-    skills: [
-      "Consensus",
-      "Concurrency",
-      "State recovery",
-      "Synchronization",
-      "Distributed consistency",
-      "Event processing",
-    ],
-    connection: "Applied in Constellation protocol engineering.",
+      "Billing and integrations for veterinary clinics today. Before that, more than three years at the company behind ZeroGlosa, a healthcare billing platform.",
   },
   {
-    name: "AI infrastructure & security",
-    number: "03",
+    id: "food",
+    name: "Restaurants",
+    where: "Sistema Saipos",
     description:
-      "A reliable boundary between intelligent agents and real actions.",
-    skills: [
-      "LLM infrastructure",
-      "AI agents",
-      "Tool calling",
-      "MCP",
-      "RAG",
-      "Evaluations",
-      "Prompt-injection defense",
-      "Security pipelines",
-    ],
-    connection: "Applied in Gate and Akibo.",
+      "Restaurant management software: new features, production fixes and faster database queries.",
   },
   {
-    name: "Cloud & delivery",
-    number: "04",
+    id: "bank",
+    name: "Banking and payments",
+    where: "PagSeguro PagBank",
     description:
-      "Taking ownership from the first deploy to production operations.",
-    skills: [
-      "AWS",
-      "Docker",
-      "Ansible",
-      "GitHub Actions",
-      "Jenkins",
-      "CI/CD",
-      "Prometheus",
-      "Grafana",
-    ],
-    connection: "Applied across production services and operator tooling.",
+      "Helped split a large marketplace platform into microservices at one of Brazil’s major fintechs.",
   },
   {
-    name: "Data & integrity",
-    number: "05",
-    description: "Storage models that make the important invariants explicit.",
-    skills: ["PostgreSQL", "Redis", "MySQL", "Oracle", "MongoDB"],
-    connection: "Applied in Ledger, Hookrelay and Akibo.",
+    id: "chain",
+    name: "Blockchain",
+    where: "Constellation Network",
+    description:
+      "More than four years on a live distributed network: consensus, recovery, applications and tools for the people who run it.",
   },
   {
-    name: "Product & frontend",
-    number: "06",
+    id: "tax",
+    name: "Finance and tax",
+    where: "Akibo, Arconta",
     description:
-      "Full-stack ownership, with the user at the other end of the system.",
-    skills: ["React", "Next.js", "Tailwind CSS"],
-    connection: "Applied in Akibo and distributed-ledger applications.",
+      "Created two products of my own: a personal finance assistant and tax compliance software for accounting firms.",
+  },
+  {
+    id: "support",
+    name: "Customer support",
+    where: "SIACON",
+    description:
+      "Where I started: investigating software problems and deploying products for customers.",
+  },
+];
+export const skills = [
+  {
+    name: "Languages",
+    items: "TypeScript, JavaScript, Python, Scala, Java, Kotlin, Go, SQL",
+  },
+  { name: "Backend", items: "Node.js, Fastify, Hono, FastAPI, Micronaut" },
+  { name: "Frontend", items: "React, Next.js, Tailwind CSS" },
+  { name: "Data", items: "PostgreSQL, Redis, MySQL, Oracle, MongoDB" },
+  {
+    name: "Cloud",
+    items: "AWS, Docker, Ansible, GitHub Actions, Prometheus, Grafana",
   },
 ];

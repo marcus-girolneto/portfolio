@@ -1,7 +1,6 @@
 export type Project = {
   slug: string;
   name: string;
-  category: string;
   title: string;
   description: string;
   tags: string[];
@@ -15,15 +14,14 @@ export type Project = {
     | "arconta";
   scope: string;
   repo?: string;
-  source: string;
-  sourceLabel: string;
+  source?: string;
+  sourceLabel?: string;
   architecture: string[];
 };
 export const projects: Project[] = [
   {
     slug: "constellation-gate",
     name: "Constellation Gate",
-    category: "AI infrastructure / Security",
     title: "A stronger boundary for intelligent systems.",
     description:
       "A multi-tenant security gateway for LLM applications. From first architecture to engineering leadership.",
@@ -44,7 +42,6 @@ export const projects: Project[] = [
   {
     slug: "distributed-protocol",
     name: "Constellation Protocol",
-    category: "Distributed systems",
     title: "Consistency, even when the network isn’t.",
     description:
       "Consensus, state synchronization and recovery in a production distributed protocol. Engineering for the moments when things go wrong.",
@@ -65,7 +62,6 @@ export const projects: Project[] = [
   {
     slug: "akibo",
     name: "Akibo",
-    category: "AI / Fintech / Founder",
     title: "Conversational AI. Accountable money.",
     description:
       "A personal-finance assistant connecting natural conversation to structured financial operations, with integrity at its core.",
@@ -85,15 +81,12 @@ export const projects: Project[] = [
   {
     slug: "arconta",
     name: "Arconta",
-    category: "SaaS / Fiscal infrastructure",
     title: "Complex tax rules. Traceable decisions.",
     description:
       "A private SaaS project for Brazilian accounting firms, turning fiscal XML into explainable validation and correction workflows.",
     tags: ["TypeScript", "Fastify", "Next.js", "PostgreSQL", "Zod"],
     type: "arconta",
-    scope: "Independent product · Private repository · Pilot",
-    source: "https://arconta.com.br",
-    sourceLabel: "Product website",
+    scope: "Independent product · Private repository",
     architecture: [
       "Fiscal document intake",
       "Schema validation",
@@ -105,7 +98,6 @@ export const projects: Project[] = [
   {
     slug: "hookrelay",
     name: "Hookrelay",
-    category: "Backend infrastructure",
     title: "Delivery is a process. Reliability is a system.",
     description:
       "Durable, signed webhooks with jittered retries, fenced worker leases and a path back from the dead-letter queue.",
@@ -126,7 +118,6 @@ export const projects: Project[] = [
   {
     slug: "witness",
     name: "Witness",
-    category: "Security / Cryptography",
     title: "Trust the proof. Verify the history.",
     description:
       "An append-only transparency log with Merkle proofs, signed checkpoints and monitoring that detects conflicting histories.",
@@ -147,7 +138,6 @@ export const projects: Project[] = [
   {
     slug: "ledger",
     name: "Ledger",
-    category: "Financial infrastructure",
     title: "When every entry has to add up.",
     description:
       "Double-entry accounting with database-enforced invariants, immutable history and concurrency-safe balances.",

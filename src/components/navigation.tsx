@@ -6,10 +6,9 @@ import { Preferences } from "./preferences";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 const links = [
-  ["Work", "/#work"],
   ["About", "/#about"],
   ["Experience", "/#experience"],
-  ["Lab", "/#lab"],
+  ["Projects", "/#work"],
 ];
 export function Navigation() {
   const language = useLanguage();
@@ -29,13 +28,7 @@ export function Navigation() {
     <header className="site-header">
       <nav className="nav-shell" aria-label="Main navigation">
         <Link href="/" className="wordmark" aria-label="Marcus Girolneto home">
-          <span className="brand-symbol">
-            m<span>g</span>
-            <i />
-          </span>
-          <span>
-            marcus girolneto<span className="wordmark-dot">.</span>
-          </span>
+          Marcus Girolneto
         </Link>
         <div className="desktop-nav">
           {links.map(([name, href]) => (
@@ -46,7 +39,7 @@ export function Navigation() {
         </div>
         <Preferences />
         <Link className="nav-contact" href="/#contact">
-          Let’s talk <ArrowUpRight size={14} />
+          Contact
         </Link>
         <button
           ref={toggle}

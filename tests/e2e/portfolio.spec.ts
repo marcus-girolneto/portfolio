@@ -9,11 +9,10 @@ test("responsive home, semantic content, accessibility and downloads", async ({
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Engineering",
+    "I’ve built software",
   );
-  await expect(page.getByText("Private project", { exact: true })).toHaveCount(
-    2,
-  );
+  await expect(page.locator(".job h3").nth(0)).toHaveText("Lob");
+  await expect(page.locator(".job h3").nth(1)).toHaveText("Mission Pet Health");
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth,
@@ -42,35 +41,53 @@ test("responsive home, semantic content, accessibility and downloads", async ({
   expect(pdf.headers()["content-type"]).toContain("pdf");
   expect(errors).toEqual([]);
 });
-test("lab handles timeout, blocked input, dead letters and replay", async ({
+test("models handle timeout, blocked input, dead letters and replay", async ({
   page,
 }) => {
-  await page.goto("/#lab");
-  const lab = page.getByRole("tabpanel");
+  const advance = async (times: number) => {
+    await page.getByRole("button", { name: "Start simulation" }).click();
+    for (let i = 1; i < times; i++)
+      await page.getByRole("button", { name: "Next step" }).click();
+  };
+  const status = page.getByRole("status");
+  await page.goto("/en/projects/distributed-protocol");
   await page.getByLabel("Simulate one validator timeout").check();
-  await lab.getByRole("button", { name: "Start simulation" }).click();
-  await lab.getByRole("button", { name: "Next step" }).click();
-  await lab.getByRole("button", { name: "Next step" }).click();
-  await expect(lab.getByRole("status")).toContainText("4 of 5");
-  await page.getByRole("tab", { name: "AI security pipeline" }).click();
+  await advance(3);
+  await expect(status).toContainText("4 of 5");
+  await page.goto("/en/projects/constellation-gate");
   await page.getByLabel("Example", { exact: true }).selectOption("blocked");
-  await lab.getByRole("button", { name: "Start simulation" }).click();
-  await lab.getByRole("button", { name: "Next step" }).click();
-  await lab.getByRole("button", { name: "Next step" }).click();
-  await expect(lab.getByRole("status")).toContainText(
-    "Blocked. Provider is never called",
-  );
-  await page.getByRole("tab", { name: "Webhook reliability" }).click();
+  await advance(3);
+  await expect(status).toContainText("Blocked. Provider is never called");
+  await page.goto("/en/projects/hookrelay");
   await page.getByLabel("Receiver", { exact: true }).selectOption("persistent");
-  await lab.getByRole("button", { name: "Start simulation" }).click();
-  for (let i = 0; i < 3; i++)
-    await lab.getByRole("button", { name: "Next step" }).click();
-  await expect(lab.getByRole("status")).toContainText("dead-letter queue");
-  await expect(lab.locator(".pipeline-node.is-done")).toHaveCount(5);
-  await lab.getByRole("button", { name: "Reset", exact: true }).click();
+  await advance(4);
+  await expect(status).toContainText("dead-letter queue");
+  await expect(page.locator(".pipeline-node.is-done")).toHaveCount(5);
+  await page.getByRole("button", { name: "Reset", exact: true }).click();
   await expect(
-    lab.getByRole("button", { name: "Start simulation" }),
+    page.getByRole("button", { name: "Start simulation" }),
   ).toBeEnabled();
+});
+test("contact form reports invalid input and keeps the message when delivery fails", async ({
+  page,
+}) => {
+  await page.goto("/en#contact");
+  const message = "I need an API that joins two billing systems.";
+  await page.getByLabel("Your name").fill("Ana");
+  await page.getByLabel("Your email").fill("ana@localhost");
+  await page.getByLabel("What is this about?").selectOption("Contract project");
+  await page.getByLabel("About the role or project").fill(message);
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText("Enter a valid email address.")).toBeVisible();
+  await page.getByLabel("Your email").fill("ana@example.com");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText("Your message was not sent.")).toBeVisible();
+  await expect(page.getByLabel("About the role or project")).toHaveValue(
+    message,
+  );
+  await expect(page.getByLabel("What is this about?")).toHaveValue(
+    "Contract project",
+  );
 });
 test("all seven case studies, Merkle integrity and ledger idempotency", async ({
   page,
